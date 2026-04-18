@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logic Trail — Tilt, Plan, Drop the Ball</title>
+    <meta name="description" content="Logic Trail: guide a ball into the basket by tilting platforms. Avoid spike traps, time your moves, and master physics puzzle stages on iPhone and iPad.">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #07121a;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+            overflow-x: hidden;
+            color: #a8bdc8;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background:
+                linear-gradient(135deg, rgba(20, 90, 85, 0.15) 0%, transparent 40%),
+                linear-gradient(225deg, rgba(15, 60, 95, 0.2) 0%, transparent 45%),
+                radial-gradient(ellipse 100% 70% at 50% 0%, rgba(45, 180, 160, 0.08) 0%, transparent 50%),
+                linear-gradient(180deg, #0a1822 0%, #07121a 50%, #050c12 100%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(90deg, rgba(45, 212, 191, 0.03) 1px, transparent 1px),
+                linear-gradient(rgba(45, 212, 191, 0.03) 1px, transparent 1px);
+            background-size: 48px 48px;
+            pointer-events: none;
+            z-index: 0;
+            mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black 20%, transparent 75%);
+        }
+
+        .wrap {
+            position: relative;
+            z-index: 1;
+            max-width: 700px;
+            width: 100%;
+        }
+
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .trail-mark {
+            display: flex;
+            gap: 4px;
+            align-items: flex-end;
+            height: 28px;
+        }
+
+        .trail-mark span {
+            width: 6px;
+            border-radius: 2px;
+            background: linear-gradient(180deg, #2dd4bf 0%, #0d9488 100%);
+            opacity: 0.9;
+        }
+
+        .trail-mark span:nth-child(1) { height: 10px; }
+        .trail-mark span:nth-child(2) { height: 18px; }
+        .trail-mark span:nth-child(3) { height: 24px; }
+        .trail-mark span:nth-child(4) { height: 14px; }
+
+        .top-label {
+            font-size: 0.68rem;
+            letter-spacing: 0.32em;
+            text-transform: uppercase;
+            color: #3d8a82;
+            font-weight: 600;
+        }
+
+        .card {
+            background: linear-gradient(165deg, rgba(12, 32, 42, 0.95) 0%, rgba(6, 18, 26, 0.98) 100%);
+            border: 1px solid rgba(45, 212, 191, 0.18);
+            border-radius: 16px;
+            box-shadow:
+                0 28px 56px rgba(0, 0, 0, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.04);
+            padding: 40px 36px 36px;
+            text-align: center;
+        }
+
+        .card-rail {
+            height: 4px;
+            margin: -40px -36px 32px;
+            border-radius: 16px 16px 0 0;
+            background: linear-gradient(90deg, transparent, rgba(45, 212, 191, 0.45), rgba(245, 158, 11, 0.35), transparent);
+        }
+
+        .emblem {
+            width: 104px;
+            height: 104px;
+            margin: 0 auto 22px;
+            border-radius: 22px;
+            background: linear-gradient(155deg, #134e4a 0%, #0f172a 55%, #164e63 100%);
+            border: 1px solid rgba(45, 212, 191, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.35), 0 14px 36px rgba(0, 0, 0, 0.45);
+        }
+
+        .emblem::before {
+            content: "";
+            position: absolute;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%) skewX(-8deg);
+            width: 64px;
+            height: 10px;
+            background: linear-gradient(90deg, #115e59, #0d9488);
+            border-radius: 3px;
+            box-shadow: 0 4px 0 rgba(0, 0, 0, 0.25);
+        }
+
+        .emblem .ball {
+            position: absolute;
+            top: 22px;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 30%, #fde68a 0%, #f59e0b 45%, #b45309 100%);
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4);
+        }
+
+        h1 {
+            font-weight: 700;
+            font-size: clamp(1.7rem, 4.5vw, 2.2rem);
+            color: #ecf4f7;
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            font-size: 1.02rem;
+            color: #5eead4;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .tagline {
+            font-size: 0.95rem;
+            color: #fbbf24;
+            font-weight: 500;
+            margin-bottom: 26px;
+        }
+
+        .lede {
+            text-align: left;
+            line-height: 1.82;
+            font-size: 0.97rem;
+            color: #94a8b3;
+            margin-bottom: 26px;
+        }
+
+        .lede p + p {
+            margin-top: 14px;
+        }
+
+        .panel {
+            text-align: left;
+            margin-bottom: 26px;
+            padding: 20px 22px;
+            background: rgba(15, 45, 55, 0.4);
+            border-left: 3px solid #14b8a6;
+            border-radius: 0 12px 12px 0;
+        }
+
+        .panel h2 {
+            font-size: 0.95rem;
+            color: #ccfbf1;
+            margin-bottom: 12px;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .panel ol {
+            padding-left: 22px;
+            color: #94a8b3;
+        }
+
+        .panel li {
+            margin: 9px 0;
+            line-height: 1.6;
+        }
+
+        .panel li::marker {
+            color: #2dd4bf;
+            font-weight: 700;
+        }
+
+        .features {
+            text-align: left;
+            margin-bottom: 28px;
+        }
+
+        .features h2 {
+            font-size: 0.95rem;
+            color: #ccfbf1;
+            margin-bottom: 14px;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .features ul {
+            list-style: none;
+        }
+
+        .features li {
+            padding: 10px 0 10px 30px;
+            position: relative;
+            color: #94a8b3;
+            font-size: 0.94rem;
+            line-height: 1.55;
+            border-bottom: 1px solid rgba(45, 212, 191, 0.1);
+        }
+
+        .features li:last-child {
+            border-bottom: none;
+        }
+
+        .features li::before {
+            content: "◇";
+            position: absolute;
+            left: 0;
+            color: #2dd4bf;
+            font-size: 0.75rem;
+            top: 11px;
+        }
+
+        .meta {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 26px;
+            text-align: left;
+        }
+
+        .meta-item {
+            background: rgba(8, 28, 38, 0.65);
+            border: 1px solid rgba(45, 212, 191, 0.12);
+            border-radius: 10px;
+            padding: 12px 14px;
+        }
+
+        .meta-item .k {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: #5a7d86;
+            font-weight: 600;
+        }
+
+        .meta-item .v {
+            color: #d1e7e4;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-top: 4px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 38px;
+            background: linear-gradient(180deg, #0d9488 0%, #0f766e 100%);
+            color: #f0fdfa;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.98rem;
+            border-radius: 12px;
+            border: 1px solid rgba(45, 212, 191, 0.4);
+            box-shadow: 0 10px 28px rgba(13, 148, 136, 0.35);
+            transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 36px rgba(13, 148, 136, 0.45), 0 0 28px rgba(45, 212, 191, 0.15);
+            border-color: rgba(251, 191, 36, 0.45);
+            color: #fff;
+        }
+
+        .footer {
+            margin-top: 28px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(45, 212, 191, 0.12);
+            font-size: 0.86rem;
+            color: #5a7080;
+        }
+
+        .footer a {
+            color: #5eead4;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .footer a:hover {
+            color: #99f6e4;
+            text-decoration: underline;
+        }
+
+        @media (max-width: 520px) {
+            .card {
+                padding: 32px 20px 28px;
+            }
+
+            .card-rail {
+                margin: -32px -20px 26px;
+            }
+
+            .meta {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrap">
+        <div class="top-bar">
+            <div class="trail-mark" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+            </div>
+            <span class="top-label">Logic Trail</span>
+        </div>
+
+        <div class="card">
+            <div class="card-rail"></div>
+            <div class="emblem" role="img" aria-label="Ball on a tilted platform">
+                <span class="ball"></span>
+            </div>
+            <h1>Logic Trail</h1>
+            <p class="subtitle">Tilt the path. Outsmart the traps.</p>
+            <p class="tagline">Every tilt is a choice — balance the ball and beat the stage.</p>
+
+            <div class="lede">
+                <p>In Logic Trail, your goal is to guide a ball into a basket by tilting platforms left or right with simple touch controls. It is not only about balance: tilting one way can trigger spike obstacles, so each move is a small strategy puzzle.</p>
+                <p>As levels advance, timing and planning matter more. You will need sharp reflexes, careful timing, and a clear plan to avoid hazards and land the ball exactly where it belongs.</p>
+            </div>
+
+            <div class="panel">
+                <h2>How to play</h2>
+                <ol>
+                    <li>Use touch to tilt each platform and steer the ball along the trail.</li>
+                    <li>Watch for spikes and other hazards triggered by certain tilts.</li>
+                    <li>Plan ahead so one move does not block the next.</li>
+                    <li>Drop the ball into the basket to clear the stage and face tougher layouts.</li>
+                </ol>
+            </div>
+
+            <div class="features">
+                <h2>Highlights</h2>
+                <ul>
+                    <li>Physics-style puzzles built around tilting platforms</li>
+                    <li>Hazardous spikes that reward careful, strategic play</li>
+                    <li>Difficulty that ramps up with reflex and timing challenges</li>
+                    <li>Simple controls focused on one clear objective per stage</li>
+                    <li>Designed for iPhone and iPad</li>
+                </ul>
+            </div>
+
+            <div class="meta">
+                <div class="meta-item">
+                    <div class="k">Category</div>
+                    <div class="v">Puzzle</div>
+                </div>
+                <div class="meta-item">
+                    <div class="k">Price</div>
+                    <div class="v">Free</div>
+                </div>
+                <div class="meta-item">
+                    <div class="k">Size</div>
+                    <div class="v">~27 MB</div>
+                </div>
+                <div class="meta-item">
+                    <div class="k">Requires</div>
+                    <div class="v">iOS 13.0 or later</div>
+                </div>
+                <div class="meta-item">
+                    <div class="k">Age</div>
+                    <div class="v">4+</div>
+                </div>
+                <div class="meta-item">
+                    <div class="k">Language</div>
+                    <div class="v">English</div>
+                </div>
+            </div>
+
+            <a href="https://apps.apple.com/us/app/logic-trail/id6630384241?uo=4" class="btn" target="_blank" rel="noopener noreferrer">
+                Download on the App Store
+            </a>
+
+            <div class="footer">
+                <p><a href="privacy.html">Privacy Policy</a></p>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

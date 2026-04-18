@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy — Logic Trail</title>
+    <meta name="description" content="Privacy policy for Logic Trail: data categories described on the App Store, Apple services, and your choices.">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 16px;
+            line-height: 1.72;
+            color: #a8bdc8;
+            background: #07121a;
+            min-height: 100vh;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background:
+                linear-gradient(135deg, rgba(20, 90, 85, 0.12) 0%, transparent 40%),
+                radial-gradient(ellipse 100% 60% at 50% 0%, rgba(45, 180, 160, 0.06) 0%, transparent 55%),
+                linear-gradient(180deg, #0a1822 0%, #07121a 100%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(90deg, rgba(45, 212, 191, 0.025) 1px, transparent 1px),
+                linear-gradient(rgba(45, 212, 191, 0.025) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: 0;
+            pointer-events: none;
+            mask-image: radial-gradient(ellipse 90% 70% at 50% 30%, black 15%, transparent 70%);
+        }
+
+        .shell {
+            position: relative;
+            z-index: 1;
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 32px 22px 72px;
+        }
+
+        .back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 28px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #5eead4;
+            text-decoration: none;
+            padding: 8px 14px;
+            border-radius: 10px;
+            border: 1px solid rgba(45, 212, 191, 0.25);
+            background: rgba(8, 28, 38, 0.5);
+        }
+
+        .back:hover {
+            background: rgba(15, 45, 55, 0.55);
+            color: #99f6e4;
+        }
+
+        .hero {
+            padding: 28px 26px 26px;
+            border-radius: 16px;
+            background: linear-gradient(165deg, rgba(12, 32, 42, 0.92) 0%, rgba(6, 18, 26, 0.96) 100%);
+            border: 1px solid rgba(45, 212, 191, 0.18);
+            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+            margin-bottom: 32px;
+        }
+
+        .hero-rail {
+            height: 3px;
+            margin: -28px -26px 22px;
+            border-radius: 16px 16px 0 0;
+            background: linear-gradient(90deg, transparent, rgba(45, 212, 191, 0.4), rgba(245, 158, 11, 0.3), transparent);
+        }
+
+        h1 {
+            font-size: clamp(1.55rem, 4vw, 2rem);
+            font-weight: 700;
+            color: #ecf4f7;
+            letter-spacing: -0.02em;
+            margin-bottom: 10px;
+        }
+
+        .effective {
+            font-size: 0.88rem;
+            color: #5a7d86;
+            font-weight: 500;
+        }
+
+        .intro {
+            margin-top: 18px;
+            color: #94a8b3;
+            font-size: 0.96rem;
+        }
+
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        .pill {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1px solid rgba(45, 212, 191, 0.25);
+            color: #5eead4;
+            background: rgba(15, 45, 55, 0.35);
+        }
+
+        section {
+            margin-bottom: 28px;
+        }
+
+        section h2 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #ccfbf1;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid rgba(45, 212, 191, 0.25);
+            display: inline-block;
+        }
+
+        section p {
+            color: #94a8b3;
+            margin-bottom: 12px;
+            font-size: 0.96rem;
+        }
+
+        section p:last-child {
+            margin-bottom: 0;
+        }
+
+        section ul {
+            margin: 10px 0 0 1.15em;
+            color: #94a8b3;
+        }
+
+        section li {
+            margin: 8px 0;
+        }
+
+        .notice {
+            margin: 20px 0;
+            padding: 18px 20px;
+            border-radius: 12px;
+            background: rgba(15, 45, 55, 0.45);
+            border: 1px solid rgba(245, 158, 11, 0.22);
+        }
+
+        .notice strong {
+            display: block;
+            color: #fde68a;
+            font-size: 0.88rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 8px;
+        }
+
+        .notice p {
+            margin: 0;
+            font-size: 0.93rem;
+            color: #9eb4bf;
+        }
+
+        .grid-3 {
+            display: grid;
+            gap: 12px;
+            margin-top: 14px;
+        }
+
+        @media (min-width: 560px) {
+            .grid-3 {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .tile {
+            padding: 16px 14px;
+            border-radius: 12px;
+            background: rgba(8, 28, 38, 0.65);
+            border: 1px solid rgba(45, 212, 191, 0.12);
+        }
+
+        .tile h3 {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #2dd4bf;
+            margin-bottom: 8px;
+        }
+
+        .tile p {
+            font-size: 0.85rem;
+            margin: 0;
+            line-height: 1.55;
+        }
+
+        a {
+            color: #5eead4;
+            font-weight: 600;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        a:hover {
+            color: #99f6e4;
+        }
+
+        .cta {
+            margin-top: 36px;
+            text-align: center;
+        }
+
+        .cta a {
+            display: inline-block;
+            padding: 14px 28px;
+            background: linear-gradient(180deg, #0d9488 0%, #0f766e 100%);
+            color: #f0fdfa;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 12px;
+            border: 1px solid rgba(45, 212, 191, 0.4);
+            box-shadow: 0 10px 28px rgba(13, 148, 136, 0.3);
+        }
+
+        .cta a:hover {
+            color: #fff;
+        }
+
+        .fine {
+            margin-top: 40px;
+            padding-top: 22px;
+            border-top: 1px solid rgba(45, 212, 191, 0.12);
+            font-size: 0.82rem;
+            color: #5a7080;
+            line-height: 1.65;
+        }
+
+        @media (max-width: 559px) {
+            .tile {
+                margin-bottom: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="shell">
+        <a class="back" href="index.html">← Logic Trail</a>
+
+        <header class="hero">
+            <div class="hero-rail"></div>
+            <h1>Privacy Policy</h1>
+            <p class="effective">Effective April 18, 2026 · Logic Trail (App Store)</p>
+            <p class="intro">This page summarizes privacy topics for the Logic Trail app as reflected on its Apple App Store listing. The App Store product page and Apple’s own labels remain the primary reference for what the developer reports to Apple.</p>
+            <div class="pill-row">
+                <span class="pill">Puzzle</span>
+                <span class="pill">iOS / iPadOS</span>
+                <span class="pill">English</span>
+            </div>
+        </header>
+
+        <div class="notice">
+            <strong>Store disclosure snapshot</strong>
+            <p>Apple’s “App Privacy” section for Logic Trail describes possible use of identifiers for tracking across other companies’ apps and websites, identifiers linked to the user, and location data collected in a way not linked to identity. Details can change when the developer updates their submission; always check the live App Store page.</p>
+        </div>
+
+        <section>
+            <h2>1. Scope</h2>
+            <p>This policy applies to the Logic Trail mobile application distributed on the App Store. It does not describe every third-party service worldwide; it focuses on categories commonly shown for apps in this category and on platform-level processing by Apple.</p>
+        </section>
+
+        <section>
+            <h2>2. Data practices (as listed on the App Store)</h2>
+            <p>The following mirrors high-level categories Apple may display for this title. Wording follows Apple’s privacy label groupings, not an exhaustive legal inventory.</p>
+            <div class="grid-3">
+                <div class="tile">
+                    <h3>Tracking</h3>
+                    <p>Data types such as identifiers may be used to track you across apps and websites owned by other companies, per the store listing.</p>
+                </div>
+                <div class="tile">
+                    <h3>Linked to you</h3>
+                    <p>Identifiers may be collected in a form that can be linked to your identity, as disclosed on the store.</p>
+                </div>
+                <div class="tile">
+                    <h3>Not linked</h3>
+                    <p>Location-related data may be collected but reported as not linked to your identity, subject to the listing and your device settings.</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>3. Location</h2>
+            <p>If location appears in the “not linked to you” category on the store, it may still be subject to system permission prompts (for example, when a library requests approximate or precise location). You can review and revoke permissions in iOS Settings for Logic Trail.</p>
+        </section>
+
+        <section>
+            <h2>4. Apple &amp; the App Store</h2>
+            <p>Installing or updating the app, signing in with an Apple ID, and using platform features involve Apple’s processing under <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Apple’s Privacy Policy</a>. Payment, receipts, and device compatibility information are handled according to Apple’s terms.</p>
+        </section>
+
+        <section>
+            <h2>5. Children</h2>
+            <p>Logic Trail is rated 4+ on the App Store. Parents and guardians should use device parental controls and supervise younger players. If you have concerns about data practices, review the in-app experience and the current App Store privacy details.</p>
+        </section>
+
+        <section>
+            <h2>6. Changes</h2>
+            <p>This HTML page may be updated to stay aligned with the store listing or applicable requirements. Material changes will be reflected by revising the effective date above when appropriate.</p>
+        </section>
+
+        <section>
+            <h2>7. Questions</h2>
+            <p>For product support, privacy questions, or official notices related to the app, use the contact options provided on the <a href="https://apps.apple.com/us/app/logic-trail/id6630384241?uo=4" target="_blank" rel="noopener noreferrer">Logic Trail App Store page</a> (for example, the developer’s support or privacy links shown there).</p>
+        </section>
+
+        <div class="cta">
+            <a href="https://apps.apple.com/us/app/logic-trail/id6630384241?uo=4" target="_blank" rel="noopener noreferrer">View on the App Store</a>
+        </div>
+
+        <p class="fine">Logic Trail is available on the App Store. This page is a general summary for visitors; the live App Store listing and any policy linked from it govern how the published app describes its practices to Apple and users.</p>
+    </div>
+</body>
+
+</html>
